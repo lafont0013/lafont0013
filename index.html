@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>Mohammed O Al Baidhani | ArkanPro</title>
+<style>
+:root{color-scheme:dark;--bg:#090909;--panel:#121212;--gold:#c9a45c;--gold2:#f0d99a;--muted:#b8b1a3;--line:#3b3020}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#292116 0,#111 38%,var(--bg) 75%);color:#f7f3ea;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{width:min(100%,440px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(155deg,#191713,#0d0d0d 58%);box-shadow:0 24px 80px #000b;padding:34px 28px 26px;text-align:center;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:10px;border:1px solid #c9a45c25;border-radius:19px;pointer-events:none}
+.mark{width:82px;height:82px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);background:linear-gradient(145deg,#292216,#090909);color:var(--gold2);font-size:27px;font-weight:600;letter-spacing:1px}
+h1{font-size:25px;line-height:1.25;margin:0 0 9px;font-weight:650;letter-spacing:.1px}
+.role{color:var(--gold2);font-size:14px;letter-spacing:2px;text-transform:uppercase}
+.company{margin-top:10px;color:var(--gold);font-size:13px;font-weight:700;letter-spacing:3px}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:27px 0}
+.details{display:grid;gap:13px;text-align:left;margin:0 auto;max-width:310px}
+.item{display:flex;gap:13px;align-items:center;color:#eee8dc;text-decoration:none;font-size:15px;overflow-wrap:anywhere}
+.icon{width:34px;height:34px;flex:0 0 34px;border:1px solid #5c4828;border-radius:10px;display:grid;place-items:center;color:var(--gold2);font-size:15px}
+.actions{display:grid;gap:11px;margin-top:29px}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:49px;padding:13px 16px;border-radius:13px;text-decoration:none;font-weight:650;font-size:14px;transition:.15s}
+.primary{background:linear-gradient(110deg,#b58b43,#ead18c);color:#17120a;box-shadow:0 7px 22px #c9a45c25}
+.secondary{border:1px solid #6b542d;color:var(--gold2);background:#15120d}
+.note{margin:22px 0 0;color:#898274;font-size:11px;letter-spacing:.4px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){.btn:hover{transform:translateY(-1px)}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="mark" aria-hidden="true">MA</div>
+  <h1>Mohammed O Al Baidhani</h1>
+  <div class="role">Technical Support</div>
+  <div class="company">ARKANPRO</div>
+  <div class="rule"></div>
+  <section class="details" aria-label="Contact details">
+    <a class="item" href="tel:0552268480"><span class="icon">☎</span><span>0552268480</span></a>
+    <a class="item" href="mailto:mohammed@arkanpro.com.sa"><span class="icon">✉</span><span>mohammed@arkanpro.com.sa</span></a>
+    <a class="item" href="https://www.quroosh.net" target="_blank" rel="noopener"><span class="icon">↗</span><span>www.quroosh.net</span></a>
+  </section>
+  <div class="actions">
+    <a class="btn primary" id="save" href="#" download="Mohammed_O_Al_Baidhani_ArkanPro.vcf">＋ Add to Contacts</a>
+    <a class="btn secondary" href="https://www.quroosh.net" target="_blank" rel="noopener">Visit Website</a>
+  </div>
+  <p class="note">DIGITAL BUSINESS CARD · ARKANPRO</p>
+</main>
+<script>
+const vcard = [
+"BEGIN:VCARD",
+"VERSION:3.0",
+"N:Al Baidhani;Mohammed O;;;",
+"FN:Mohammed O Al Baidhani",
+"ORG:ArkanPro",
+"TITLE:Technical Support",
+"TEL;TYPE=CELL:0552268480",
+"EMAIL;TYPE=INTERNET:mohammed@arkanpro.com.sa",
+"URL:https://www.quroosh.net",
+"END:VCARD"
+].join("\r\n") + "\r\n";
+const blob = new Blob([vcard], {type:"text/vcard;charset=utf-8"});
+const url = URL.createObjectURL(blob);
+const link = document.getElementById("save");
+link.href = url;
+</script>
+</body>
+</html>
