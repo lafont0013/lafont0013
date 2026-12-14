@@ -132,7 +132,7 @@ function vcard(photoSource=data.photo){
  if(safeUrl(data.mapUrl))lines.push('URL:'+safeUrl(data.mapUrl));
  if(photoSource&&/^data:image\/jpeg;base64,/i.test(photoSource)){
   const m=photoSource.match(/^data:image\/jpeg;base64,([A-Za-z0-9+/=\s]+)$/i);
-  if(m){const b64=m[1].replace(/\s+/g,'');lines.push('PHOTO;TYPE=JPEG;ENCODING=b:'+b64.match(/.{1,72}/g).join('\r\n '))}
+  if(m){const b64=m[1].replace(/\s+/g,'');const head='PHOTO;ENCODING=B;TYPE=JPEG:';let folded=head+b64.slice(0,75-head.length);let pos=75-head.length;while(pos<b64.length){const chunk=b64.slice(pos,pos+74);folded+='\r\n '+chunk;pos+=chunk.length}lines.push(folded)}
  }
  lines.push('END:VCARD');
  return lines.join('\r\n')+'\r\n';
