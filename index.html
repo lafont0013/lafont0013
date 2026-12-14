@@ -140,16 +140,20 @@ function vcard(photoSource=data.photo){
 async function contactPhotoForVcard(){
  if(!data.photo)return '';
  try{
-  const img=new Image();img.src=data.photo;
-  await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject});
+  const img=new Image();
+  const loaded=new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject});
+  img.decoding='async';
+  img.src=data.photo;
+  if(!(img.complete&&img.naturalWidth>0))await loaded;
+  if(!img.naturalWidth||!img.naturalHeight)throw new Error('Image did not decode');
   const scale=Math.min(1,512/Math.max(img.naturalWidth,img.naturalHeight));
   const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));
   const ctx=c.getContext('2d',{alpha:false});if(!ctx)throw new Error('Canvas unavailable');
   ctx.fillStyle='#ffffff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);
   const jpeg=c.toDataURL('image/jpeg',.88);if(!jpeg.startsWith('data:image/jpeg;base64,'))throw new Error('JPEG conversion failed');return jpeg;
- }catch{return ''}
+ }catch{return data.photo}
 }
-$('save-contact').onclick=async()=>{const photo=await contactPhotoForVcard();const blob=new Blob([new TextEncoder().encode(vcard(photo))],{type:'text/vcard;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=employeeFilename('vcf');a.style.display='none';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);toast(lang==='ar'?'تم تجهيز جهة الاتصال مع الصورة. افتح ملف VCF لإكمال إضافته إلى جهات الاتصال.':'Contact file with photo is ready. Open the VCF file to finish adding it to your contacts.')};
+$('save-contact').onclick=async()=>{const photo=await contactPhotoForVcard();const blob=new Blob([new TextEncoder().encode(vcard(photo||data.photo))],{type:'text/vcard;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=employeeFilename('vcf');a.style.display='none';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);toast(lang==='ar'?'تم تجهيز جهة الاتصال مع الصورة. افتح ملف VCF لإكمال إضافته إلى جهات الاتصال.':'Contact file with photo is ready. Open the VCF file to finish adding it to your contacts.')};
 $('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';render()};
 $('share').onclick=async()=>{const title=data.nameAr+' | Arkan Pro',text=[data.nameAr,data.roleAr,...phoneNumbers().map(p=>[p.label,p.value].filter(Boolean).join(': ')),data.email,...data.sites.map(s=>s.url),...Object.values(data.social||{}),data.mapUrl].filter(Boolean).join('\n'),hosted=/^https?:$/.test(location.protocol);try{if(navigator.share){await navigator.share({title,text,...(hosted?{url:location.href}:{})})}else{const content=hosted?location.href:text;try{await navigator.clipboard.writeText(content);toast(lang==='ar'?'تم النسخ، يمكنك مشاركته الآن.':'Copied. Ready to share.')}catch{const box=document.createElement('textarea');box.value=content;box.style.position='fixed';box.style.opacity='0';document.body.append(box);box.select();const ok=document.execCommand('copy');box.remove();if(ok)toast(lang==='ar'?'تم نسخ بيانات المشاركة.':'Share details copied.');else download(new Blob([text],{type:'text/plain;charset=utf-8'}),'Arkan-Contact.txt')}}}catch(e){if(e.name!=='AbortError')toast(lang==='ar'?'تعذرت المشاركة. حاول مرة أخرى.':'Unable to share. Please try again.')}};
 function websiteField(s={label:'',url:''}){const row=document.createElement('div');row.className='website-edit';const label=document.createElement('input');label.value=s.label;label.placeholder='اسم الموقع';label.setAttribute('aria-label','اسم الموقع');label.dataset.labelEn=s.labelEn||'';label.dataset.originalLabel=s.label||'';const url=document.createElement('input');url.value=s.url;url.type='url';url.placeholder='https://…';url.dir='ltr';url.setAttribute('aria-label','رابط الموقع');const remove=document.createElement('button');remove.type='button';remove.className='remove';remove.textContent='×';remove.setAttribute('aria-label','حذف الموقع');remove.onclick=()=>row.remove();row.append(label,url,remove);$('website-fields').append(row)}
